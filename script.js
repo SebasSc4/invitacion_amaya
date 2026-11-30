@@ -4,7 +4,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const CONFIG = {
     nombre: 'Amaya Nicol',
     edad: 6,                          // TODO: edad real
-    fecha: '2026-11-30T17:00:00',     // TODO: confirma la hora (AAAA-MM-DDTHH:MM:SS)
+    fecha: '2026-11-30T18:00:00',     // TODO: confirma la hora (AAAA-MM-DDTHH:MM:SS)
     lugar: 'CDA Camino sin nombre',
     ciudad: 'San Mateo Tecalco',
     mapaUrl: 'https://maps.app.goo.gl/5b2S71N1hycsWweD8',
