@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invitación real · Amaya</title>
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: '#fde7ef',
+            rosa: '#e8799f',
+            gold: '#c9a24b',
+            plum: '#4a2c4f',
+            lilac: '#d9c7f2',
+            cielo: '#cfe8f7',
+          },
+          fontFamily: {
+            display: ['"Cormorant Garamond"', 'serif'],
+            script: ['Parisienne', 'cursive'],
+            body: ['Quicksand', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Parisienne&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="font-body text-plum min-h-screen antialiased">
+
+  <!-- Bienvenida: sello real -->
+  <div id="welcome" class="fixed inset-0 z-50 flex items-center justify-center p-6">
+    <div class="welcome-card text-center max-w-sm w-full">
+      <p class="font-script text-3xl text-rosa">Una invitación real</p>
+      <h2 class="font-display text-3xl mt-2 mb-8">Amaya te espera en su castillo</h2>
+      <button id="open-btn" class="seal" aria-label="Abrir invitación">
+        <span class="font-script text-5xl">A</span>
+      </button>
+      <p class="mt-6 text-sm">Toca el sello para abrir</p>
+    </div>
+  </div>
+
+  <!-- Pétalos cayendo -->
+  <div id="petals" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
+
+  <main class="relative z-10 mx-auto w-full max-w-md px-5 pt-10 pb-16">
+
+    <!-- Portada -->
+    <header class="text-center">
+      <div class="rainbow" aria-hidden="true"></div>
+      <figure class="arch -mt-16">
+        <img src="princesaAmaya.jpeg" alt="Amaya con sus princesas frente al castillo" />
+      </figure>
+      <p class="font-script text-3xl text-rosa mt-6">Con mucha magia, te invito al cumpleaños de</p>
+      <h1 class="font-script text-7xl sm:text-8xl text-plum leading-none mt-1" data-field="nombre">Amaya Nicol</h1> 
+      <p class="font-display italic text-2xl mt-2"><span data-field="edad">6</span> años de cuentos</p>
+    </header>
+
+    <!-- Detalles -->
+    <section class="card mt-10">
+      <h2 class="font-display text-2xl text-center mb-5">Cuándo y dónde</h2>
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <div class="chip">
+          <span class="font-script text-2xl text-rosa block">Fecha</span>
+          <span class="font-semibold" data-field="fecha">—</span>
+        </div>
+        <div class="chip">
+          <span class="font-script text-2xl text-rosa block">Hora</span>
+          <span class="font-semibold" data-field="hora">—</span>
+        </div>
+      </div>
+      <div class="chip mt-3 text-center">
+        <i class="fa-solid fa-crown text-gold"></i>
+        <p class="font-semibold mt-1" data-field="lugar">—</p>
+        <p class="text-sm" data-field="ciudad"></p>
+      </div>
+    </section>
+
+    <!-- Ubicación -->
+    <section class="mt-6">
+      <a id="map-btn" target="_blank" rel="noopener" class="btn btn-plum">
+        <i class="fa-solid fa-map-location-dot"></i><span>Ver cómo llegar</span>
+      </a>
+    </section>
+
+    <!-- Cuenta regresiva -->
+    <section class="card mt-8 text-center">
+      <h2 class="font-display text-2xl mb-4">Faltan para la fiesta</h2>
+      <div class="grid grid-cols-4 gap-2">
+        <div class="tick"><span id="days">00</span><small>días</small></div>
+        <div class="tick"><span id="hours">00</span><small>horas</small></div>
+        <div class="tick"><span id="minutes">00</span><small>min</small></div>
+        <div class="tick"><span id="seconds">00</span><small>seg</small></div>
+      </div>
+    </section>
+
+    <!-- Cierre -->
+    <footer class="mt-8 text-center">
+      <p class="font-script text-3xl text-rosa">Ven con tu mejor vestido, la magia va por mi cuenta</p>
+    </footer>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
