@@ -3,8 +3,8 @@ document.addEventListener('DOMContentLoaded', () => {
   // ============ DATOS DE LA FIESTA: edita solo aquí ============
   const CONFIG = {
     nombre: 'Amaya Nicol',
-    edad: 6,                          // TODO: edad real
-    fecha: '2026-11-30T18:00:00',     // TODO: confirma la hora (AAAA-MM-DDTHH:MM:SS)
+    edad: 6,
+    fecha: '2026-11-30T17:00:00',     // AAAA-MM-DDTHH:MM:SS (revisa la hora)
     lugar: 'CDA Camino sin nombre',
     ciudad: 'San Mateo Tecalco',
     mapaUrl: 'https://maps.app.goo.gl/5b2S71N1hycsWweD8',
@@ -28,6 +28,28 @@ document.addEventListener('DOMContentLoaded', () => {
   $('map-btn').href = CONFIG.mapaUrl ||
     `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${CONFIG.lugar} ${CONFIG.ciudad}`)}`;
 
+  // Música: el botón del icono refleja el estado real del audio
+  const bgMusic = $('bg-music');
+  const musicBtn = $('music-btn');
+  bgMusic.volume = 0.7;
+
+  bgMusic.addEventListener('play', () => {
+    musicBtn.classList.add('playing');
+    musicBtn.innerHTML = '<i class="fa-solid fa-pause"></i>';
+  });
+  bgMusic.addEventListener('pause', () => {
+    musicBtn.classList.remove('playing');
+    musicBtn.innerHTML = '<i class="fa-solid fa-music"></i>';
+  });
+
+  musicBtn.addEventListener('click', () => {
+    if (bgMusic.paused) {
+      bgMusic.play().catch((err) => console.log('No se pudo reproducir el audio:', err));
+    } else {
+      bgMusic.pause();
+    }
+  });
+
   // Confeti de princesas
   const coloresConfeti = ['#e8799f', '#c9a24b', '#d9c7f2', '#cfe8f7', '#ffffff'];
   const lanzarConfeti = () => {
@@ -36,10 +58,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   };
 
-  // Abrir invitación
+  // Abrir invitación (también inicia la música)
   $('open-btn').addEventListener('click', () => {
     $('welcome').classList.add('hide');
     document.body.classList.add('opened');
+    bgMusic.play().catch((err) => console.log('Audio bloqueado por el navegador:', err));
     lanzarConfeti();
     setTimeout(() => $('welcome').remove(), 800);
   });

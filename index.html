@@ -53,6 +53,15 @@
   <!-- Pétalos cayendo -->
   <div id="petals" class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true"></div>
 
+  <!-- Botón de música -->
+  <button id="music-btn" class="music-btn" title="Activar o silenciar la música" aria-label="Activar o silenciar la música">
+    <i class="fa-solid fa-music"></i>
+  </button>
+
+  <audio id="bg-music" loop preload="auto">
+    <source src="Rumbo-al-mar.mp3" type="audio/mpeg" />
+  </audio>
+
   <main class="relative z-10 mx-auto w-full max-w-md px-5 pt-10 pb-16">
 
     <!-- Portada -->
@@ -62,7 +71,7 @@
         <img src="princesaAmaya.jpeg" alt="Amaya con sus princesas frente al castillo" />
       </figure>
       <p class="font-script text-3xl text-rosa mt-6">Con mucha magia, te invito al cumpleaños de</p>
-      <h1 class="font-script text-7xl sm:text-8xl text-plum leading-none mt-1" data-field="nombre">Amaya Nicol</h1> 
+      <h1 class="font-script text-7xl sm:text-8xl text-plum leading-none mt-1" data-field="nombre">Amaya Nicol</h1>
       <p class="font-display italic text-2xl mt-2"><span data-field="edad">6</span> años de cuentos</p>
     </header>
 
